@@ -43,7 +43,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master, 2026-09-12
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, 2026-09-12
         with:
           toolchain: stable
           components: rustfmt, clippy
@@ -52,12 +52,12 @@ jobs:
       # is why no cargo invocation in any of these workflows passes `--locked`:
       # on a fresh checkout there is no lockfile to be locked to and cargo
       # refuses outright. The cache still pays for itself on the build itself.
-      - uses: taiki-e/install-action@dfae9bf3d6f6c6f20ef4ebb3486c01a51341ff12 # v2
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
         with:
           tool: zizmor@1.30.1
       - name: workflow security analysis
         run: zizmor --min-severity medium --min-confidence medium .github/workflows
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: rustfmt
         run: cargo fmt --all --check
       - name: clippy (deny warnings)
